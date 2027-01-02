@@ -36,9 +36,10 @@ the next one sent is the strongest since. A stop for the menu, focus or a stall 
 
 Settings > Controller > Rumble on this device (off by default, `rumble_phone` in `larecomp.ini`) plays the same values
 on the phone's or handheld's own motor while no controller is connected, or while the one connected has no motor that
-SDL can drive. It is one motor, so it gets the stronger of the two amplitudes, with the same Intensity, renewal and
-stops as a controller. It plays as a game's vibration (`USAGE_GAME`), not as touch feedback. The row is hidden on a
-device without a motor.
+SDL can drive. It is one motor, so it gets the stronger of the two amplitudes, and twice as strong: the game's bumps
+peak at half strength, which is weak on a phone's small motor. Intensity, renewal and stops are the same as on a
+controller. It plays as a game's vibration (`USAGE_GAME`), not as touch feedback. The row is hidden on a device without
+a motor.
 
 ## Required timer fix
 

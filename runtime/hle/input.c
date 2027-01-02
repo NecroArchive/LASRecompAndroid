@@ -145,6 +145,8 @@ void input_rumble_poll(void) {
             if ((p >> 16) > lo) lo = (uint16_t)(p >> 16);
             if ((p & 0xFFFF) > hi) hi = (uint16_t)(p & 0xFFFF);
         }
+        // (a phone's motor is small, and the game's bumps peak at half strength: weak in the hand - twice as strong there)
+        if (device) lo = lo > 32767 ? 65535 : (uint16_t)(lo * 2), hi = hi > 32767 ? 65535 : (uint16_t)(hi * 2);
         int pct = g_settings.rumble_strength;  // (Controls tab: Intensity)
         if (pct > 0 && pct < 100) lo = (uint16_t)(lo * pct / 100), hi = (uint16_t)(hi * pct / 100);
     }

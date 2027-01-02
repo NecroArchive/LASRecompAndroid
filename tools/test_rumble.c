@@ -139,11 +139,12 @@ int main(void) {
     assert(device_calls == 1 && device_amp == 255 && device_ms == 250);  // it has none: the device's
     motors = true; ticks += 10; input_rumble_poll(); assert(device_calls == 2 && device_amp == 0);  // it has again: stopped
     input_rumble_stop(); pad = NULL; calls = 0; device_calls = 0; rumble_frame_ms = ticks;
-    single(handles[0], (RumbleValue){.low_amp=.25f, .high_amp=.5f}); input_rumble_poll();
-    assert(device_calls == 1 && device_amp == 128 && device_ms == 250);  // no controller: the stronger of the two
+    single(handles[0], (RumbleValue){.low_amp=.125f, .high_amp=.25f}); input_rumble_poll();
+    assert(device_calls == 1 && device_amp == 128 && device_ms == 250);  // no controller: the stronger of the two, twice
     ticks += 50; input_rumble_poll(); assert(device_calls == 1);
     ticks += 50; input_rumble_poll(); assert(device_calls == 2 && device_amp == 128);  // renewal
     g_settings.rumble_strength = 25; input_rumble_poll(); assert(device_calls == 3 && device_amp == 32);
+    single(handles[0], (RumbleValue){.low_amp=.75f}); input_rumble_poll(); assert(device_amp == 64);  // (full at most)
     g_settings.rumble_strength = 100;
     single(handles[0], (RumbleValue){.low_amp=1e-5f}); input_rumble_poll(); assert(device_amp == 1);  // (0 would stop it)
     single(handles[0], (RumbleValue){0}); input_rumble_poll(); assert(device_amp == 0);
